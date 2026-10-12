@@ -33,7 +33,8 @@ The file holds the CSS, scripts, images and the WebAssembly (about 1.1 MB). `too
 
 | Version | Date | What |
 | --- | --- | --- |
-| 0.1.0-dev | 2026-10-12 | Made standalone from the ATEP repository. Same code as the site's Key Lab page. Adds the one-file build (`tools/build-single.mjs`) and a trimmed `style.css` (35 KB to 26 KB; the first screen is pixel-identical at 390, 768 and 1280 px). |
+| 0.1.0-alpha.1 | 2026-10-12 | First release candidate: the one-file build, trimmed `style.css`, dialog field styling, no links to atep.dev. Not signed; check the SHA-256. |
+| 0.1.0-dev | 2026-10-12 | (local builds) Made standalone from the ATEP repository. Same code as the site's Key Lab page. Adds the one-file build (`tools/build-single.mjs`) and a trimmed `style.css` (35 KB to 26 KB; the first screen is pixel-identical at 390, 768 and 1280 px). |
 
 ## Layout
 

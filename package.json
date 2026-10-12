@@ -3,7 +3,7 @@
   "private": true,
   "license": "Apache-2.0",
   "name": "atep-keylab",
-  "version": "0.1.0-dev",
+  "version": "0.1.0-alpha.1",
   "description": "ATEP Key Lab and Envelope Creator: browser tools to make a test identity and seal a text to yourself (standalone; moved out of the ATEP repository's demo/)",
   "scripts": { "start": "node serve.mjs", "test": "node selftest.mjs" }
 }
