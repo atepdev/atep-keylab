@@ -33,6 +33,7 @@ The file holds the CSS, scripts, images and the WebAssembly (about 1.1 MB). `too
 
 | Version | Date | What |
 | --- | --- | --- |
+| 0.1.0-alpha.3 | 2026-10-12 | Status chips that wrap on a phone are rounded rectangles with tighter lines, not tall pills. |
 | 0.1.0-alpha.2 | 2026-10-12 | The page no longer says the browser will offer to save the password (a page opened as a file usually gets no prompt); it tells the visitor to save it themselves. |
 | 0.1.0-alpha.1 | 2026-10-12 | First release candidate: the one-file build, trimmed `style.css`, dialog field styling, no links to atep.dev. Not signed; check the SHA-256. |
 | 0.1.0-dev | 2026-10-12 | (local builds) Made standalone from the ATEP repository. Same code as the site's Key Lab page. Adds the one-file build (`tools/build-single.mjs`) and a trimmed `style.css` (35 KB to 26 KB; the first screen is pixel-identical at 390, 768 and 1280 px). |
