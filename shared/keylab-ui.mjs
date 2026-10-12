@@ -230,7 +230,7 @@ async function finishQuickStart(pw) {
 
 /**
  * Quick Start: assume the defaults and automate what can be automated. A strong random password is made and used to
- * save the keys encrypted in this browser, the password is offered to the browser's password manager, a backup of the
+ * save the keys encrypted in this browser, the password is offered to the browser's password manager when the browser allows it (a page opened from a file usually gets no prompt, so the page tells the visitor to save it themselves), a backup of the
  * ready screen shows the password once and a dialog asks whether to download a backup of the secret key (not for keys loaded
  * from a file the visitor already has). The backup file is the way back in if the password is lost.
  */
