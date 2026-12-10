@@ -26,7 +26,6 @@ p.on("console", (m) => { if (m.type() === "error") errors.push(`console: ${m.tex
 
 await p.goto(BASE); await p.waitForTimeout(1500);
 check("the page title is ATEP Key Lab", (await p.title()) === "ATEP Key Lab");
-check("the version is shown in the footer", /\d+\.\d+\.\d+/.test(await p.$eval("#kl-version", (e) => e.textContent)));
 check("the Envelope Creator is hidden before there are keys", !(await p.locator("#envelope").isVisible()));
 
 await p.getByRole("button", { name: /Run Setup/i }).first().click();
@@ -65,6 +64,9 @@ async function attempt(buf) {
 check("the same file again is refused as a replay (step 6)", /step 6.*nonce_replayed/.test(await attempt(bytes)));
 const flipped = Buffer.from(bytes); flipped[flipped.length - 5] ^= 1;
 check("one byte changed is refused at step 2", /step 2.*aead_failure/.test(await attempt(flipped)));
+await p.click("#env-open-reset"); await p.check("#env-tamper");
+check("with Tamper 1 byte on, a good file is refused at step 2 and the page says it was changed on purpose", /step 2.*aead_failure.*changed before opening/.test(await attempt(bytes)));
+await p.click("#env-open-reset"); await p.uncheck("#env-tamper");
 check("a cut-short file is refused at step 1", /step 1.*malformed_cbor/.test(await attempt(bytes.subarray(0, 200))));
 check("random bytes are refused at step 1", /step 1/.test(await attempt(Buffer.from(Array.from({ length: 600 }, () => Math.floor(Math.random() * 256))))));
 check("a file over 64 KB is turned away with a message", /65,536/.test(await attempt(Buffer.alloc(70 * 1024, 7))));

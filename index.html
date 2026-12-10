@@ -209,6 +209,7 @@
     <div class="kl-card" id="env-open">
       <h3>Open</h3>
       <div id="env-open-form" class="kl-form">
+        <label class="kl-check"><input type="checkbox" id="env-tamper" autocomplete="off"><span>Tamper 1 byte (changes the copy being opened, to show a refusal)</span></label>
         <div class="env-pickrow"><input type="file" id="env-file" class="sr-only env-file"><label for="env-file" class="kl-btn env-pick">Choose an envelope file</label></div>
         <p id="env-open-err" class="kl-err" role="alert" hidden></p>
         <p class="kl-hint">It is decrypted with your key and checked with the ten steps of the spec. A file that was changed, cut short, expired, sealed to someone else, or opened before in this page is refused, and the step and error code are shown. Files up to 64 KB.</p>
@@ -222,17 +223,12 @@
       </div>
     </div>
   </div>
-  <p class="fine">Test keys and test envelopes only. There is no forward secrecy and nobody else can open what you make. The file name ending <code translate="no">.atep</code> is a convention of these tools; nothing is registered.</p>
 </section>
 
-<p class="fine">ATEP is an experimental alpha and has not been independently audited. The Key Lab loads the ATEP module once and then needs no network. If you downloaded this page as a single file, anyone who has the file can edit it, and it is not signed: compare its SHA-256 with the SHA256SUMS file of the release it came from before you trust it with keys.</p>
 </section>
 
 
 </main>
-<footer class="site">
-  <p>ATEP Key Lab <span id="kl-version"></span>. ATEP is an open protocol; the specification is licensed CC BY 4.0 and the reference code Apache-2.0. Experimental alpha, not independently audited. Test keys only.</p>
-</footer>
 <script type="module" src="shared/version.mjs"></script>
 <script type="module" src="shared/gallery.mjs"></script>
 </body>

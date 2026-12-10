@@ -128,7 +128,7 @@ import { saveKeys, unlockKeys, readMeta, changePassword, eraseKeys, eraseAll, cl
 }
 
 console.log("\nEnvelope Creator (seal a text to yourself, open an envelope)");
-import { MAX_TEXT_CHARS, MAX_FILE_BYTES, EXPIRY_CHOICES, STEP_NAMES, envelopeFileName, countChars, textProblem, createEnvelope, openEnvelope } from "./shared/envelope.mjs";
+import { MAX_TEXT_CHARS, MAX_FILE_BYTES, EXPIRY_CHOICES, STEP_NAMES, envelopeFileName, countChars, textProblem, createEnvelope, openEnvelope, tamperOneByte } from "./shared/envelope.mjs";
 {
   const me = makeIdentity().identity;
   const now = Math.floor(Date.now() / 1000);
@@ -156,6 +156,9 @@ import { MAX_TEXT_CHARS, MAX_FILE_BYTES, EXPIRY_CHOICES, STEP_NAMES, envelopeFil
   check("a 10 second envelope opens at 9 seconds and is refused at step 5 (expired) at 10", ten.ok && openEnvelope(me, ten.bytes, { now: now + 9 }).ok === true && openEnvelope(me, ten.bytes, { now: now + 10 }).step === 5);
   const minute = createEnvelope(me, "one minute", { expiry: "1m", now });
   check("a 1 minute envelope opens inside the minute and is refused at step 5 (expired) after it", minute.ok && minute.facts.expiresAt === now + 60 && openEnvelope(me, minute.bytes, { now: now + 30 }).ok === true && openEnvelope(me, minute.bytes, { now: now + 61 }).error === "expired");
+  const t = tamperOneByte(ten.bytes);
+  const refused = openEnvelope(me, t.bytes, { now: now + 1 });
+  check("Tamper 1 byte changes exactly one byte of a copy, which is refused at step 2, and leaves the original alone", t.bytes.length === ten.bytes.length && t.bytes.filter((b, i) => b !== ten.bytes[i]).length === 1 && refused.ok === false && refused.step === 2 && openEnvelope(me, ten.bytes, { now: now + 1 }).ok === true);
   check("an unknown expiry choice is refused", createEnvelope(me, "x", { expiry: "forever-and-a-day" }).ok === false);
   check("the text limit is 1,000 characters counted as people count them: an emoji is one", MAX_TEXT_CHARS === 1000 && countChars("a\u{1F600}b") === 3 && textProblem("\u{1F600}".repeat(1000)) === null && /1,001/.test(textProblem("x".repeat(1001))));
   check("an empty or blank text is refused, and nothing is created for it", /Type some text/.test(textProblem("")) && /Type some text/.test(textProblem("   \n ")) && createEnvelope(me, "   ").ok === false);

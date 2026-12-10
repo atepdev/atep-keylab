@@ -4,7 +4,7 @@
 // Text that comes out of an envelope is only ever shown as plain text, never as markup.
 
 import {
-  MAX_TEXT_CHARS, MAX_FILE_BYTES, EXPIRY_CHOICES, DEFAULT_EXPIRY, FILE_EXTENSION,
+  MAX_TEXT_CHARS, MAX_FILE_BYTES, EXPIRY_CHOICES, DEFAULT_EXPIRY, FILE_EXTENSION, tamperOneByte,
   countChars, textProblem, createEnvelope, openEnvelope,
 } from "./envelope.mjs";
 
@@ -113,7 +113,7 @@ function resetOpen() {
   $("env-open-err").hidden = true;
 }
 
-function showOpened(r) {
+function showOpened(r, tampered) {
   $("env-open-form").hidden = true;
   $("env-opened").hidden = false;
   const head = $("env-opened-head");
@@ -147,6 +147,12 @@ function showOpened(r) {
     if (r.cause) rows.push(["Cause", `step ${r.cause.step}, ${r.cause.error}`, true]);
     facts($("env-opened-facts"), rows);
   }
+  if (tampered) {
+    const row = document.createElement("div");
+    row.id = "env-tampered";
+    facts(row, [["Tampered on purpose", `byte ${(tampered.at + 1).toLocaleString()} of ${tampered.bytes.length.toLocaleString()} was changed before opening; your file is not changed`]]);
+    $("env-opened-facts").append(...row.childNodes);
+  }
   $("env-open-reset").focus();
 }
 
@@ -160,7 +166,8 @@ async function open(file) {
     const bytes = new Uint8Array(await file.arrayBuffer());
     const me = await identity();
     if (!me) return; // the password dialog was cancelled
-    showOpened(openEnvelope(me, bytes, { seen }));
+    const tampered = $("env-tamper").checked && bytes.length ? tamperOneByte(bytes) : null;
+    showOpened(openEnvelope(me, tampered ? tampered.bytes : bytes, { seen }), tampered);
   } catch (e) {
     fail(err, `Something went wrong: ${e.message}`);
   } finally { busy = false; }

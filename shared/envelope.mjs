@@ -79,6 +79,14 @@ export function createEnvelope(identity, text, { expiry = DEFAULT_EXPIRY, now = 
   };
 }
 
+/** A copy of `bytes` with one bit of its middle byte flipped, to show what a changed envelope does. The original is not touched. */
+export function tamperOneByte(bytes) {
+  const out = bytes.slice();
+  const at = Math.floor(out.length / 2);
+  out[at] ^= 1;
+  return { bytes: out, at };
+}
+
 /**
  * Open an envelope with `identity`: decrypt, then verify (spec section 10). `seen` is a Set of nonces this page has opened,
  * so the same file opened twice is refused as a replay (step 6) until the page is reloaded. Never throws: a rejection from

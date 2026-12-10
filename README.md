@@ -13,7 +13,7 @@ This folder is the Key Lab that used to live in the ATEP repository as `demo/` a
 
 ```
 node serve.mjs            # then open http://127.0.0.1:8088/   (optional port argument)
-node selftest.mjs         # headless self-test, no browser, 69 checks, exit code 1 on failure
+node selftest.mjs         # headless self-test, no browser, 70 checks, exit code 1 on failure
 ```
 
 Node 18 or later, no install, no build, no network after load. The page must be served over http (browsers refuse to load WebAssembly from `file://`); `serve.mjs` does that. A browser test that drives the real page is in `tools/browser-test.mjs` (its header says how to run it).
@@ -29,10 +29,11 @@ The file holds the CSS, scripts, images and the WebAssembly (about 1.1 MB). `too
 
 ## Versions
 
-`shared/version.mjs` holds the version shown in the page footer. Change it with every release and record what changed here.
+`shared/version.mjs` holds the version, used for the file name of the build. Change it with every release and record what changed here.
 
 | Version | Date | What |
 | --- | --- | --- |
+| 0.1.0-alpha.5 | 2026-12-10 | A "Tamper 1 byte" check box on the Open side: one byte of the copy being opened is changed, to show a refusal. The file is not changed. The notices under the Envelope Creator and the page footer (with the version) were removed (owner); the version is in the file name, and the "!" button still says experimental alpha, not audited. |
 | 0.1.0-alpha.4 | 2026-12-10 | A 10 second expiry choice, to show a refusal quickly. |
 | 0.1.0-alpha.3 | 2026-10-12 | Status chips that wrap on a phone are rounded rectangles with tighter lines, not tall pills. |
 | 0.1.0-alpha.2 | 2026-10-12 | The page no longer says the browser will offer to save the password (a page opened as a file usually gets no prompt); it tells the visitor to save it themselves. |
