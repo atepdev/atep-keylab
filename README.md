@@ -3,7 +3,7 @@
 Two browser tools that run the real ATEP reference core (Rust compiled to WebAssembly) on your device. Nothing is sent anywhere.
 
 - **Key Lab:** makes a hybrid post-quantum identity (Ed25519 with ML-DSA-65 for signing, X25519 with ML-KEM-768 for encryption), keeps it encrypted in this browser under a password, and lets you download your secret key (`atep-<agent id>.key`) and public key (`atep-<agent id>.pub`). Test keys only.
-- **Envelope Creator** (shown once keys are saved): signs a short text (up to 1,000 characters) with your key and seals it to your own key as one `.atep` file with an expiry (1 minute to never), and opens an envelope file (up to 64 KB), showing the text as plain text or the exact verification step and error code of a refusal. One file at a time; a file opened twice on one page is refused as a replay. Made to be tested and broken.
+- **Envelope Creator** (shown once keys are saved): signs a short text (up to 1,000 characters) with your key and seals it to your own key as one `.atep` file with an expiry (10 seconds to never), and opens an envelope file (up to 64 KB), showing the text as plain text or the exact verification step and error code of a refusal. One file at a time; a file opened twice on one page is refused as a replay. Made to be tested and broken.
 
 ATEP is an experimental alpha and has not been independently audited. `.atep` is the file name these tools use; nothing is registered.
 
@@ -13,7 +13,7 @@ This folder is the Key Lab that used to live in the ATEP repository as `demo/` a
 
 ```
 node serve.mjs            # then open http://127.0.0.1:8088/   (optional port argument)
-node selftest.mjs         # headless self-test, no browser, 68 checks, exit code 1 on failure
+node selftest.mjs         # headless self-test, no browser, 69 checks, exit code 1 on failure
 ```
 
 Node 18 or later, no install, no build, no network after load. The page must be served over http (browsers refuse to load WebAssembly from `file://`); `serve.mjs` does that. A browser test that drives the real page is in `tools/browser-test.mjs` (its header says how to run it).
@@ -33,6 +33,7 @@ The file holds the CSS, scripts, images and the WebAssembly (about 1.1 MB). `too
 
 | Version | Date | What |
 | --- | --- | --- |
+| 0.1.0-alpha.4 | 2026-12-10 | A 10 second expiry choice, to show a refusal quickly. |
 | 0.1.0-alpha.3 | 2026-10-12 | Status chips that wrap on a phone are rounded rectangles with tighter lines, not tall pills. |
 | 0.1.0-alpha.2 | 2026-10-12 | The page no longer says the browser will offer to save the password (a page opened as a file usually gets no prompt); it tells the visitor to save it themselves. |
 | 0.1.0-alpha.1 | 2026-10-12 | First release candidate: the one-file build, trimmed `style.css`, dialog field styling, no links to atep.dev. Not signed; check the SHA-256. |

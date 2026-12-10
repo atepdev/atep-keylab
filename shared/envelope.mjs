@@ -12,6 +12,7 @@ export const CONTENT_TYPE = "text/plain";
 export const FILE_EXTENSION = ".atep"; // the name these tools use for a file holding envelope bytes; nothing is registered
 
 export const EXPIRY_CHOICES = [
+  { id: "10s", secs: 10, label: "10 seconds" },
   { id: "1m", secs: 60, label: "1 minute" },
   { id: "5m", secs: 300, label: "5 minutes" },
   { id: "1h", secs: 3600, label: "1 hour" },

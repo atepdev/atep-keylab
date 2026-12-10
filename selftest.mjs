@@ -151,7 +151,9 @@ import { MAX_TEXT_CHARS, MAX_FILE_BYTES, EXPIRY_CHOICES, STEP_NAMES, envelopeFil
   check("after the expiry it is refused at step 5, expired", late.ok === false && late.step === 5 && late.error === "expired");
   const forever = createEnvelope(me, "no expiry", { expiry: "never", now });
   check("an envelope with no expiry has no expires-at and still opens years later", forever.ok && forever.facts.expiresAt === null && openEnvelope(me, forever.bytes, { now: now + 10 * 365 * 86400 }).ok === true);
-  check("the expiry choices are 1 minute, 5 minutes, 1 hour, 1 day and never", EXPIRY_CHOICES.map((c) => c.id).join() === "1m,5m,1h,1d,never" && EXPIRY_CHOICES[0].secs === 60 && EXPIRY_CHOICES[3].secs === 86400);
+  check("the expiry choices are 10 seconds, 1 minute, 5 minutes, 1 hour, 1 day and never", EXPIRY_CHOICES.map((c) => c.id).join() === "10s,1m,5m,1h,1d,never" && EXPIRY_CHOICES[0].secs === 10 && EXPIRY_CHOICES[4].secs === 86400);
+  const ten = createEnvelope(me, "ten seconds", { expiry: "10s", now });
+  check("a 10 second envelope opens at 9 seconds and is refused at step 5 (expired) at 10", ten.ok && openEnvelope(me, ten.bytes, { now: now + 9 }).ok === true && openEnvelope(me, ten.bytes, { now: now + 10 }).step === 5);
   const minute = createEnvelope(me, "one minute", { expiry: "1m", now });
   check("a 1 minute envelope opens inside the minute and is refused at step 5 (expired) after it", minute.ok && minute.facts.expiresAt === now + 60 && openEnvelope(me, minute.bytes, { now: now + 30 }).ok === true && openEnvelope(me, minute.bytes, { now: now + 61 }).error === "expired");
   check("an unknown expiry choice is refused", createEnvelope(me, "x", { expiry: "forever-and-a-day" }).ok === false);
