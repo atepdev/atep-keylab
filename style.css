@@ -111,7 +111,7 @@ ol.alt { color: var(--muted); }
 /* Demo page: the Key Lab banner and the example cards sit inside a hero (always a dark panel, like the home page). */
 .demo-hero .hero-logo { width: min(100%, 24rem); margin-bottom: 0.5rem; }
 .demo-hero .hero-logo[hidden] { display: none; }
-.demo-intro { text-align: center; color: #a9abb3; max-width: 52rem; margin: 0 auto 1.5rem; font-size: 1.05rem; }
+.demo-intro { text-align: center; color: #a9abb3; max-width: 52rem; margin: 0 auto 1.5rem; font-size: 1.5rem; font-weight: 600; letter-spacing: 0.04em; }
 .demo-banner { position: relative; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; padding: 1.1rem 1.4rem; border: 1px solid #17b5f1; border-left-width: 4px; border-radius: 0.6rem; background: linear-gradient(135deg, rgba(23, 70, 96, 0.55), rgba(20, 22, 26, 0.8) 60%); color: #e7e5ea !important; text-decoration: none; box-shadow: 0 0 40px -22px rgba(23, 181, 241, 0.9); transition: box-shadow 0.15s, border-color 0.15s; }
 .demo-banner:hover { text-decoration: none; box-shadow: 0 0 46px -16px rgba(23, 181, 241, 1); }
 .demo-btext { flex: 1; min-width: 14rem; display: grid; gap: 0.3rem; }

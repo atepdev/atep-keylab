@@ -33,6 +33,7 @@ The file holds the CSS, scripts, images and the WebAssembly (about 1.1 MB). `too
 
 | Version | Date | What |
 | --- | --- | --- |
+| 0.1.0-alpha.6 | 2026-12-10 | The introduction under the logo is now the subtitle "KeyLab". |
 | 0.1.0-alpha.5 | 2026-12-10 | A "Tamper 1 byte" check box on the Open side: one byte of the copy being opened is changed, to show a refusal. The file is not changed. The notices under the Envelope Creator and the page footer (with the version) were removed (owner); the version is in the file name, and the "!" button still says experimental alpha, not audited. |
 | 0.1.0-alpha.4 | 2026-12-10 | A 10 second expiry choice, to show a refusal quickly. |
 | 0.1.0-alpha.3 | 2026-10-12 | Status chips that wrap on a phone are rounded rectangles with tighter lines, not tall pills. |
