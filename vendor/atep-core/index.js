@@ -1,7 +1,7 @@
 // @atep/core: TypeScript API over the Rust atep-core compiled to WebAssembly.
 //
 // Call `await init()` once before anything else (or `initSync(bytes)`).
-import rawInit, { initSync as rawInitSync, Identity as RawIdentity, agentIdOfBundle, parseAgentId as rawParseAgentId, sha256 as rawSha256, encrypt as rawEncrypt, encryptWithRandomness, view as rawView, submittedForm, withAttestations as rawWithAttestations, withInclusionProof as rawWithInclusionProof, merkleRoot as rawMerkleRoot, auditPath as rawAuditPath, verify as rawVerify, verifyAs as rawVerifyAs, verifyCheckpoint as rawVerifyCheckpoint, verifyInclusion as rawVerifyInclusion, checkConsistency as rawCheckConsistency, checkSplitView as rawCheckSplitView, verifySrl as rawVerifySrl, chainIdKind as rawChainIdKind, parseAnchorRecord as rawParseAnchorRecord, encodeAnchorRecord as rawEncodeAnchorRecord, checkpointHash as rawCheckpointHash, checkPublishedAnchor as rawCheckPublishedAnchor, parseRequireAnchor as rawParseRequireAnchor, checkAdmission as rawCheckAdmission, checkDomainBinding as rawCheckDomainBinding, } from "./wasm/atep_wasm.js";
+import rawInit, { initSync as rawInitSync, Identity as RawIdentity, agentIdOfBundle, parseAgentId as rawParseAgentId, sha256 as rawSha256, encrypt as rawEncrypt, encryptWithRandomness, view as rawView, submittedForm, withAttestations as rawWithAttestations, withInclusionProof as rawWithInclusionProof, merkleRoot as rawMerkleRoot, auditPath as rawAuditPath, verify as rawVerify, verifyAs as rawVerifyAs, verifyCheckpoint as rawVerifyCheckpoint, verifyInclusion as rawVerifyInclusion, checkConsistency as rawCheckConsistency, checkSplitView as rawCheckSplitView, verifySrl as rawVerifySrl, chainIdKind as rawChainIdKind, parseAnchorRecord as rawParseAnchorRecord, encodeAnchorRecord as rawEncodeAnchorRecord, checkpointHash as rawCheckpointHash, checkPublishedAnchor as rawCheckPublishedAnchor, parseRequireAnchor as rawParseRequireAnchor, checkAdmission as rawCheckAdmission, checkDomainBinding as rawCheckDomainBinding, checkBundleFetch as rawCheckBundleFetch, } from "./wasm/atep_wasm.js";
 // ---------------------------------------------------------------------------
 // Initialisation
 let ready = false;
@@ -372,4 +372,9 @@ export function checkAdmission(submission, options) {
 export function checkDomainBinding(fixture) {
     need();
     return JSON.parse(rawCheckDomainBinding(JSON.stringify(fixture)));
+}
+/** Fetch the key bundle listed in `bundle-urls` (section 4) over a fixture of fetcher answers. No network is used. */
+export function checkBundleFetch(fixture) {
+    need();
+    return JSON.parse(rawCheckBundleFetch(JSON.stringify(fixture)));
 }

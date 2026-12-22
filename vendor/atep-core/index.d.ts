@@ -43,7 +43,9 @@ export interface Accepted {
     checkpoint: CheckpointInfo | null;
     /** A member of the ATEP-R profile (header -70014), present only when the policy has `atep_r` on. */
     command_class?: string;
-    /** Profile switches that are on in the policy but have no profile installed (none, in this build: ATEP-R is built in). */
+    /** A member of the ATEP-N profile, present only when the policy has `atep_n` on and the message creates a unimatrix: the name from the payload. */
+    unimatrix?: string;
+    /** Profile switches that are on in the policy but have no profile installed (none, in this build: ATEP-R and ATEP-N are built in). */
     profile_not_implemented?: string[];
     /** The profile the sender named (header -70015), reported and never interpreted. */
     profile?: string;
@@ -60,6 +62,8 @@ export interface TrustPolicy {
     follow_succession?: boolean;
     require_inclusion?: boolean;
     atep_r?: boolean;
+    /** Switch on ATEP-N (Nate's Law, Draft 00): a message that creates a unimatrix needs an `N/unimatrix-creator` grant. */
+    atep_n?: boolean;
     srl?: {
         on_stale?: "fail-closed" | "fail-open";
         on_missing?: "fail-closed" | "fail-open";
@@ -429,6 +433,19 @@ export interface DomainBindingResult {
         txt: string[];
     };
 }
+/** What a fake fetcher answers for a `bundle-urls` address. */
+export type BundleFixtureAnswer = {
+    unavailable: string;
+} | {
+    status: number;
+    body_hex: string;
+};
+export interface BundleFetchResult {
+    outcome: "bound" | "not-bound" | "indeterminate";
+    bundle_url: string | null;
+    bundle_fetched: boolean;
+    queried_bundles: string[];
+}
 /** Is `id` a valid `chain-id`: one of the five registered ids, or `x-` plus a lowercase name. Pure function. */
 export declare function chainIdKind(id: string): ChainIdResult;
 /** Decode an anchor record payload (strict deterministic CBOR). Invalid input is a result, not an exception. */
@@ -460,3 +477,7 @@ export declare function checkAdmission(submission: Uint8Array, options: {
 }): AdmissionResult;
 /** Run the domain binding check (section 7) over a fixture of fetcher answers. No network is used. */
 export declare function checkDomainBinding(fixture: DomainBindingFixture): DomainBindingResult;
+/** Fetch the key bundle listed in `bundle-urls` (section 4) over a fixture of fetcher answers. No network is used. */
+export declare function checkBundleFetch(fixture: DomainBindingFixture & {
+    bundles: Record<string, BundleFixtureAnswer>;
+}): BundleFetchResult;
